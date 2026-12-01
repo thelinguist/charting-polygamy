@@ -1,0 +1,22 @@
+# Danger PR checks from @thelinguist/danger-rules (rules in dangerfile.ts).
+name: Danger
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited] # edited: re-run on title/description changes
+
+permissions:
+  contents: read
+  pull-requests: write # the PR comment
+  statuses: write # the commit status
+
+jobs:
+  danger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: thelinguist/danger-rules@v1
+        with:
+          package-manager: pnpm
